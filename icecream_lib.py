@@ -9,10 +9,10 @@ V = Vector
 
 PAL = {
  'vanilla':('f6e9c8',.6),'cream':('fff7ea',.6),'strawberry':('f4a3b8',.6),'pinklight':('fbd0dc',.6),
- 'berry':('d6477f',.6),'rasp_sorbet':('b81f4f',.55),'chocolate':('6e4230',.6),'darkchoc':('3a2118',.55),
+ 'berry':('c95f8a',.6),'rasp_sorbet':('b81f4f',.55),'chocolate':('6e4230',.6),'darkchoc':('3a2118',.55),
  'milkchoc':('83502f',.35),'mint':('aee3bd',.6),'pistachio':('bccf8e',.6),'mango':('f9b93a',.6),
  'mango_light':('fbd77a',.6),'lemon':('f8e678',.6),'orange':('f6a04a',.6),'peach':('f8b995',.6),
- 'blue':('7dcdec',.6),'teal':('5fc9c2',.6),'lavender':('c0a6e6',.6),'ube':('8f5ccb',.6),
+ 'blue':('9fd3e6',.6),'teal':('5fc9c2',.6),'lavender':('c0a6e6',.6),'ube':('9a7ac8',.6),
  'caramel':('cf9347',.55),'butterscotch':('f3d08f',.6),'pb':('d8a25e',.5),'coffee':('b48a63',.6),
  'biscoff_ic':('ecd2ad',.6),'cookiecream':('f0ebe0',.6),'watermelon':('f0536a',.6),
  'caramel_sauce':('b8691c',.18),'choc_sauce':('2c150d',.15),'rasp_sauce':('b3173f',.25),'white_choc':('fbf3df',.25),
@@ -26,7 +26,7 @@ PAL = {
  'ceramic_blue':('2f5fb5',.2),'ceramic_purple':('7a55b8',.25),'ceramic_pink':('f6c4d2',.3),
  'steel':('c9ccd2',.3,1),'wood':('dcb980',.6),'slate':('3b3d42',.7),'paper_white':('fbfbf8',.8),
  'paper_pink':('f590b4',.8),'paper_green':('8fd481',.8),'paper_blue':('7fc4ee',.8),
- 'glass_clear':('eaf7fb',.05,0,.28),'glass_teal':('2fb3aa',.05,0,.45),'glass_purple':('9a6fd6',.05,0,.45),
+ 'glass_clear':('eef6f8',.05,0,.18),'glass_teal':('2fb3aa',.05,0,.45),'glass_purple':('9a6fd6',.05,0,.45),
  'glass_red':('e2586a',.05,0,.45),'glass_amber':('e0a04a',.05,0,.45),
  's_red':('e53935',.35),'s_yellow':('fdd835',.35),'s_blue':('42a5f5',.35),'s_green':('66bb6a',.35),
  's_pink':('ec6fa8',.35),'s_white':('ffffff',.35),'s_orange':('fb8c00',.35),'s_purple':('ab47bc',.35),
@@ -58,12 +58,39 @@ def M(name):
     m.diffuse_color = col[:3] + [alpha]
     return m
 
-def new_obj(name, verts, faces, mats, fm=None, smooth=True, sharp=None):
+def lin(name): return srgb(PAL[name][0])[:3]
+def _mix(a, b, w): return (a[0]+(b[0]-a[0])*w, a[1]+(b[1]-a[1])*w, a[2]+(b[2]-a[2])*w)
+def _ss(e0, e1, x):
+    t = min(1.0, max(0.0, (x-e0)/(e1-e0))); return t*t*(3-2*t)
+
+def M_vc(rough):
+    # one shared material per roughness; colour comes from the baked 'Col' attribute (exports as glTF COLOR_0)
+    name = 'VertexColor_%d' % int(rough*100)
+    m = bpy.data.materials.get(name)
+    if m: return m
+    m = bpy.data.materials.new(name)
+    try: m.use_nodes = True
+    except Exception: pass
+    nt = m.node_tree; b = [n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'][0]
+    a = nt.nodes.new('ShaderNodeVertexColor'); a.layer_name = 'Col'; a.location = (-300, 200)
+    nt.links.new(a.outputs['Color'], b.inputs['Base Color'])
+    b.inputs['Roughness'].default_value = rough
+    return m
+
+def new_obj(name, verts, faces, mats, fm=None, smooth=True, sharp=None, cols=None, vc_rough=0.72):
     if isinstance(mats, str): mats = [mats]
     me = bpy.data.meshes.new(name)
     me.from_pydata([tuple(v) for v in verts], [], faces)
-    for m in mats: me.materials.append(M(m))
-    if fm: me.polygons.foreach_set('material_index', fm)
+    if cols:
+        me.materials.append(M_vc(vc_rough))
+        ca = me.color_attributes.new('Col', 'BYTE_COLOR', 'CORNER')
+        vi = [0]*len(me.loops); me.loops.foreach_get('vertex_index', vi); flat = []
+        for i in vi:
+            c = cols[i]; flat.extend((min(1.0, max(0.0, c[0])), min(1.0, max(0.0, c[1])), min(1.0, max(0.0, c[2])), 1.0))
+        ca.data.foreach_set('color', flat)
+    else:
+        for m in mats: me.materials.append(M(m))
+        if fm: me.polygons.foreach_set('material_index', fm)
     if smooth: me.polygons.foreach_set('use_smooth', [True]*len(me.polygons))
     me.update()
     if smooth and sharp:
@@ -137,32 +164,37 @@ def seed_off(seed):
     return V((r.uniform(-50, 50), r.uniform(-50, 50), r.uniform(-50, 50)))
 
 def scoop_rad(n, off, skirt=1.0):
-    rad = 1 + noise.noise(n*2.1+off)*0.075 + noise.noise(n*5.5+off)*0.035 + noise.noise(n*13+off)*0.014
+    # broad lumps + fine frost + parallel drag marks left by the scooper + the ragged collar where it tears off
+    ax = V((math.cos(off.x), math.sin(off.x), 0.35)).normalized()
+    rad = 1 + noise.noise(n*2.1+off)*0.075 + noise.noise(n*5.5+off)*0.035 + noise.noise(n*13+off)*0.02
+    rad += 0.016*math.sin(16*n.dot(ax) + 4*noise.noise(n*1.5+off))*(0.5+0.5*noise.noise(n*1.1-off))
     if skirt and n.z < -0.2:
         t = min(1, (-0.2-n.z)/0.4); t = t*t*(3-2*t)
         rad *= 1 + skirt*t*(0.14 + 0.18*abs(noise.noise(V((n.x*3.5, n.y*3.5, off.z)))))
     return rad
 
+def flav_col(fl, c, off, mode='vein', freq=2.2, vein=0.1):
+    cs = [lin(f) for f in fl]
+    if len(cs) == 1: return cs[0]
+    v = noise.noise(c*freq + off*1.7)
+    if mode == 'vein':
+        col = _mix(cs[0], cs[1], 1-_ss(vein*0.55, vein*1.15, abs(v)))
+        if len(cs) > 2: col = _mix(col, cs[2], 1-_ss(vein*0.4, vein*0.9, abs(noise.noise(c*freq*1.3 - off))))
+        return col
+    k = len(cs); x = ((v*0.5+0.5)*k*2.0) % k; i = int(x) % k
+    return _mix(cs[i], cs[(i+1) % k], _ss(0.72, 1.0, x-int(x)))
+
 def scoop(pos, r=0.5, fl='vanilla', seed=0, mode='vein', freq=2.2, vein=0.1, skirt=1.0, name='Scoop'):
     fl = [fl] if isinstance(fl, str) else fl
-    off = seed_off(seed); vs, fs = ico(4); P = V(pos); verts = []
+    off = seed_off(seed); vs, fs = ico(4); P = V(pos); verts = []; cols = []
     for n in vs:
-        p = n*scoop_rad(n, off, skirt)
+        rr = scoop_rad(n, off, skirt); p = n*rr
         if p.z < -0.62: p.z = -0.62
         verts.append(P + p*r)
-    fm = None
-    if len(fl) > 1:
-        fm = []; k = len(fl)
-        for f in fs:
-            c = (vs[f[0]]+vs[f[1]]+vs[f[2]])/3
-            v = noise.noise(c*freq + off*1.7)
-            if mode == 'vein':
-                i = 1 if abs(v) < vein else 0
-                if k > 2 and abs(noise.noise(c*freq*1.3 - off)) < vein*0.7: i = 2
-                fm.append(i)
-            else:
-                fm.append(int((v*0.5+0.5)*k*2.0) % k)
-    return new_obj(name, verts, fs, fl, fm)
+        sh = 1 + 0.05*noise.noise(n*8+off) + 0.45*min(0.1, max(-0.1, rr-1))
+        c = flav_col(fl, n, off, mode, freq, vein)
+        cols.append((c[0]*sh, c[1]*sh, c[2]*sh))
+    return new_obj(name, verts, fs, fl, cols=cols)
 
 def sauce(pos, r, mat, seed, cut=0.3, drips=5, deep=0.45, lift=0.035, name='Sauce'):
     off = seed_off(seed); vs, fs = ico(4); P = V(pos); ph = R(seed+5).uniform(0, 6.28)
@@ -191,54 +223,58 @@ def zigzag(pos, r, mat, seed, n=7, name='Drizzle'):
         pts.append(P + d*(scoop_rad(d, off, 0)+0.025)*r)
     return tube(pts, 0.034*r, mat, name, n=6)
 
-def soft_serve(pos, r=0.5, h=1.3, fl='vanilla', tiers=3.2, ridges=7, twist=1.5, seed=0, name='SoftServe', nt=72, nz=72):
+def soft_serve(pos, r=0.5, h=1.3, fl='vanilla', tiers=3.2, ridges=7, twist=1.5, seed=0, name='SoftServe', nt=84, nz=84):
+    # a rope extruded through a star nozzle and coiled upward: helical coil bulge + sharp nozzle grooves that twist with height
     fl = [fl] if isinstance(fl, str) else fl
-    P = V(pos); verts = []; rn = R(seed); ph = rn.uniform(0, 6.28); la = rn.uniform(0, 6.28); k = len(fl)
-    for j in range(nz+1):
-        t = 0.985*j/nz
+    P = V(pos); verts = []; cols = []; rn = R(seed); ph = rn.uniform(0, 6.28); la = rn.uniform(0, 6.28)
+    cs = [lin(f) for f in fl]; k = len(cs)
+    def ring(t):
         env = r*(1-t)**0.62*(0.6+0.4*min(1, t/0.07))
-        cx = 0.3*r*t**3*math.cos(la); cy = 0.3*r*t**3*math.sin(la)
+        cx = 0.3*r*t**3*math.cos(la); cy = 0.3*r*t**3*math.sin(la); out = []
         for i in range(nt):
             th = 2*PI*i/nt
-            coil = 1 + 0.14*math.cos(2*PI*tiers*t - th + ph)*(1-0.5*t)
-            rid = 1 + 0.06*math.cos(ridges*th + twist*2*PI*t)
-            rr = env*coil*rid
-            verts.append(P + V((cx + rr*math.cos(th), cy + rr*math.sin(th), h*t)))
-    faces = grid_faces(nz+1, nt); fm = []
-    for j in range(nz):
-        t = 0.985*j/nz
-        for i in range(nt):
-            th = 2*PI*i/nt
-            fm.append(int((((th + twist*2*PI*t/ridges)/(2*PI)) % 1)*k) % k)
-    a = len(verts); verts.append(P + V((0.3*r*math.cos(la), 0.3*r*math.sin(la), h)))
-    b = len(verts); verts.append(P.copy())
+            g = (0.5+0.5*math.cos(2*PI*tiers*t - th + ph))**0.7
+            groove = abs(math.sin(0.5*(ridges*th + twist*2*PI*t)))**0.6
+            rr = env*(0.84+0.24*g*(1-0.4*t))*(1-0.085*(1-groove))
+            x = (((th + twist*2*PI*t/ridges)/(2*PI)) % 1)*k; a = int(x) % k
+            c = _mix(cs[a], cs[(a+1) % k], _ss(0.88, 1.0, x-int(x))) if k > 1 else cs[0]
+            sh = 0.9 + 0.1*groove + 0.03*noise.noise(V((th*2, t*9, ph)))
+            out.append((P + V((cx + rr*math.cos(th), cy + rr*math.sin(th), h*t)), (c[0]*sh, c[1]*sh, c[2]*sh)))
+        return out
+    for j in range(nz+1):
+        for p, c in ring(0.985*j/nz): verts.append(p); cols.append(c)
+    faces = grid_faces(nz+1, nt)
+    a = len(verts); verts.append(P + V((0.3*r*math.cos(la), 0.3*r*math.sin(la), h))); cols.append(cols[-1])
+    b = len(verts); verts.append(P.copy()); cols.append(cols[0])
     top = nz*nt
     for i in range(nt):
-        faces.append((top+i, top+(i+1) % nt, a)); fm.append(fm[(nz-1)*nt+i])
-        faces.append((b, (i+1) % nt, i)); fm.append(0)
-    return new_obj(name, verts, faces, fl, fm)
+        faces.append((top+i, top+(i+1) % nt, a)); faces.append((b, (i+1) % nt, i))
+    return new_obj(name, verts, faces, fl, cols=cols)
 
 def whip(pos, r=0.26, seed=0):
     return soft_serve(pos, r, r*1.3, 'cream', tiers=2.2, ridges=9, twist=0.6, seed=seed, name='WhippedCream', nt=54, nz=36)
 
 def waffle_cone(pos, r=0.42, h=1.5, mat='waffle', r_bot=0.02, rot=(0,0,0), name='Cone', nt=96, nr=60, cells=14):
-    verts = []
+    # rolled waffle: pressed diamond grid (raised ribs), a thicker rolled rim, browner where the iron pressed and near the rim
+    verts = []; cols = []; base_c = lin(mat); sd = seed_off(int(r*1000+h*77))
     pulse = lambda x: max(0.0, (abs((x % 1)-0.5)*2-0.72)/0.28)
     for j in range(nr+1):
         s = j/nr; rr = r*(1-s) + r_bot*s
         for i in range(nt):
             th = 2*PI*i/nt; a = th/(2*PI)*cells; b = s*cells*h/(2*PI*r)
             d = max(pulse(a+b), pulse(a-b))
-            rad = rr + 0.016*r/0.42*d*(1-0.6*s) + (0.02 if s < 0.035 else 0)
+            rad = rr + 0.022*r/0.42*d*(1-0.6*s) + (0.02 if s < 0.035 else 0)
             verts.append((rad*math.cos(th), rad*math.sin(th), -h*s))
+            sh = (0.74+0.3*d)*(1+0.09*noise.noise(V((math.cos(th)*2, math.sin(th)*2, s*5))+sd))*(0.9 if s < 0.035 else 1)
+            cols.append((base_c[0]*sh, base_c[1]*sh, base_c[2]*sh))
     faces = [(d, c, b, a) for (a, b, c, d) in grid_faces(nr+1, nt)]
-    tip = len(verts); verts.append((0, 0, -h-0.01*(r_bot < 0.05)))
-    lid = len(verts); verts.append((0, 0, -0.05))
+    tip = len(verts); verts.append((0, 0, -h-0.01*(r_bot < 0.05))); cols.append(cols[-1])
+    lid = len(verts); verts.append((0, 0, -0.05)); cols.append((base_c[0]*0.8, base_c[1]*0.8, base_c[2]*0.8))
     base = nr*nt
     for i in range(nt):
         faces.append((base+(i+1) % nt, base+i, tip))
         faces.append((i, (i+1) % nt, lid))
-    ob = new_obj(name, verts, faces, mat)
+    ob = new_obj(name, verts, faces, mat, cols=cols, vc_rough=0.8)
     return xf(ob, pos, rot)
 
 def bowl_prof(r=1.15, h=0.62, th=0.05, foot=0.6, n=14, z0=0.0, r0=None):
@@ -281,22 +317,23 @@ def pan(w, d, h, pos, mat='steel', solid=False, name='Pan'):
     ob = revolve(p, mat, name, seg=4, smooth=False)
     return xf(ob, pos, (0, 0, PI/4), (w/1.4142, d/1.4142, 1))
 
-def mound(w, d, pos, amp, fl, seed, vein=0.1, name='Gelato', nx=40, ny=40):
+def mound(w, d, pos, amp, fl, seed, vein=0.1, name='Gelato', nx=44, ny=44):
     fl = [fl] if isinstance(fl, str) else fl
-    P = V(pos); verts = []; hs = []
+    P = V(pos); verts = []; cols = []; off = seed_off(seed)
     for j in range(ny+1):
         for i in range(nx+1):
             u = i/nx; v = j/ny; x = (u-0.5)*w*0.94; y = (v-0.5)*d*0.94
             e = (1-(2*u-1)**6)*(1-(2*v-1)**6)
-            z = amp*e*(0.55+0.45*noise.noise(V((x*1.5, y*1.5, seed*3.1)))) + 0.03*noise.noise(V((x*6, y*6, seed)))
+            # spatula strokes run along the pan
+            z = amp*e*(0.55+0.45*noise.noise(V((x*1.5, y*1.5, seed*3.1)))) + 0.03*noise.noise(V((x*6, y*6, seed))) + 0.012*math.sin(y*22+3*noise.noise(V((x*2, y*2, seed))))
             verts.append(P + V((x, y, z)))
-    faces = []; fm = []
+            c = flav_col(fl, V((x*1.1, y*1.1, 0.3)), off, 'vein', 2.2, vein); sh = 1 + 0.05*noise.noise(V((x*7, y*7, seed)))
+            cols.append((c[0]*sh, c[1]*sh, c[2]*sh))
+    faces = []
     for j in range(ny):
         for i in range(nx):
             a = j*(nx+1)+i; faces.append((a, a+1, a+nx+2, a+nx+1))
-            c = verts[a]
-            fm.append(1 if len(fl) > 1 and abs(noise.noise(V((c.x*2.2, c.y*2.2, seed+9)))) < vein else 0)
-    return new_obj(name, verts, faces, fl, fm)
+    return new_obj(name, verts, faces, fl, cols=cols)
 
 def spiral_top(pos, r, mat, seed, name='GelatoSwirl', nr=26, nt=72):
     P = V(pos); verts = [P + V((0, 0, 0.2*r))]; ph = R(seed).uniform(0, 6.28)
@@ -393,24 +430,29 @@ def _capsule(L, rad, n=6):
     return v, f
 def _icot(r):
     vs, fs = ico(1); return [tuple(p*r) for p in vs], fs
+def _chip():
+    # a chocolate chip: flat base, rounded shoulder, soft peak
+    n = 7; v = [(0, 0, 0)]
+    for rr, z in ((0.04, 0.004), (0.03, 0.03)):
+        for i in range(n): v.append((rr*math.cos(2*PI*i/n), rr*math.sin(2*PI*i/n), z))
+    v.append((0, 0, 0.058)); f = []
+    for i in range(n):
+        j = (i+1) % n
+        f.append((0, 1+j, 1+i)); f.append((1+i, 1+j, 1+n+j, 1+n+i)); f.append((2*n+1, 1+n+i, 1+n+j))
+    return v, f
+def _pebble(r):
+    vs, fs = ico(1); return [tuple(p*r) for p in vs], fs
+# kind: (geometry, half-height, alignment, irregularity)
 TPL = {
- 'sprinkle': (_capsule(0.09, 0.016), 0.016, 'tangent'), 'chip': (_octa(0.05, 0.045, 0.035), 0.035, 'random'),
- 'chunk': (_box(0.05, 0.04, 0.035), 0.04, 'random'), 'cube': (_box(0.055, 0.055, 0.055), 0.055, 'random'),
- 'nut': (_octa(0.045, 0.03, 0.028), 0.03, 'random'), 'pearl': (_icot(0.035), 0.035, 'random'),
- 'flake': (_box(0.08, 0.025, 0.005), 0.005, 'tangent'), 'crumb': (_octa(0.02, 0.018, 0.014), 0.014, 'random'),
- 'speck': (_box(0.016, 0.011, 0.004), 0.003, 'tangent'),
+ 'sprinkle': (_capsule(0.09, 0.016), 0.016, 'tangent', 0), 'chip': (_chip(), 0.012, 'tangent', 0),
+ 'chunk': (_pebble(0.055), 0.04, 'random', 0.4), 'cube': (_box(0.055, 0.055, 0.055), 0.055, 'random', 0),
+ 'nut': (_pebble(0.036), 0.03, 'random', 0.35), 'pearl': (_icot(0.035), 0.035, 'random', 0),
+ 'flake': (_box(0.08, 0.025, 0.005), 0.005, 'tangent', 0), 'crumb': (_pebble(0.017), 0.012, 'random', 0.45),
+ 'speck': (_box(0.016, 0.011, 0.004), 0.003, 'tangent', 0),
 }
-def scatter(targets, kind, n, mats, seed=0, size=1.0, embed=0.3, nz_min=0.25, nz_max=1.1, zmin=None, zmax=None, name=None, smooth=False):
-    cs = []
-    for ob in targets:
-        vn = ob.data.vertex_normals
-        for v in ob.data.vertices:
-            nn = vn[v.index].vector
-            if nz_min <= nn.z <= nz_max and (zmin is None or v.co.z >= zmin) and (zmax is None or v.co.z <= zmax):
-                cs.append((v.co.copy(), nn.copy()))
-    if not cs: return None
+def _instances(cs, kind, n, mats, seed=0, size=1.0, embed=0.3, name=None):
     mats = [mats] if isinstance(mats, str) else mats
-    rn = R(seed*31+7); (tv, tf), ext, align = TPL[kind]; verts = []; faces = []; fm = []
+    rn = R(seed*31+7); (tv, tf), ext, align, jit = TPL[kind]; verts = []; faces = []; fm = []
     for q in range(n):
         co, nn = rn.choice(cs); s = size*rn.uniform(0.75, 1.25)
         if align == 'tangent':
@@ -421,9 +463,23 @@ def scatter(targets, kind, n, mats, seed=0, size=1.0, embed=0.3, nz_min=0.25, nz
         else:
             rot = Euler((rn.uniform(0, 6.28), rn.uniform(0, 6.28), rn.uniform(0, 6.28))).to_matrix()
         p = co + nn*(ext*s*(1-2*embed)); base = len(verts); mi = rn.randrange(len(mats))
-        for tvv in tv: verts.append(p + rot @ (V(tvv)*s))
+        an = (rn.uniform(1-jit, 1+jit), rn.uniform(1-jit, 1+jit), rn.uniform(1-jit*0.6, 1+jit*0.6)) if jit else (1, 1, 1)
+        for tvv in tv:
+            k = rn.uniform(1-jit*0.5, 1+jit*0.5) if jit else 1.0
+            verts.append(p + rot @ (V((tvv[0]*an[0], tvv[1]*an[1], tvv[2]*an[2]))*(s*k)))
         for f in tf: faces.append(tuple(base+i for i in f)); fm.append(mi)
-    return new_obj(name or kind.capitalize()+'s', verts, faces, mats, fm, smooth or kind == 'pearl')
+    return new_obj(name or kind.capitalize()+'s', verts, faces, mats, fm, kind in ('pearl', 'chunk', 'nut', 'crumb'))
+
+def scatter(targets, kind, n, mats, seed=0, size=1.0, embed=0.3, nz_min=0.25, nz_max=1.1, zmin=None, zmax=None, name=None, smooth=False):
+    cs = []
+    for ob in targets:
+        vn = ob.data.vertex_normals
+        for v in ob.data.vertices:
+            nn = vn[v.index].vector
+            if nz_min <= nn.z <= nz_max and (zmin is None or v.co.z >= zmin) and (zmax is None or v.co.z <= zmax):
+                cs.append((v.co.copy(), nn.copy()))
+    if not cs: return None
+    return _instances(cs, kind, n, mats, seed, size, embed, name)
 
 # ---------------- composites ----------------
 def swirl_cone(x, y, fl, seed, cone='waffle', s=1.0, h=1.35, r=0.52, **kw):

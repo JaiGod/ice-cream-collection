@@ -15,19 +15,7 @@ def tri2(fls, z=0.08, r=0.48, rad=0.42, seed=0, cx=0.0, cy=0.0, **kw):
     return objs, info
 
 def scatter_pts(cs, kind, n, mats, seed=0, size=1.0, embed=0.0, name=None):
-    mats = [mats] if isinstance(mats, str) else mats
-    rn = R(seed*31+7); (tv, tf), ext, align = TPL[kind]; verts = []; faces = []; fm = []
-    for q in range(n):
-        co, nn = rn.choice(cs); s = size*rn.uniform(0.75, 1.25)
-        if align == 'tangent':
-            t = nn.cross(V((rn.uniform(-1, 1), rn.uniform(-1, 1), 0.01))).normalized(); b = nn.cross(t)
-            rot = Matrix((t, b, nn)).transposed()
-        else:
-            rot = Euler((rn.uniform(0, 6.28), rn.uniform(0, 6.28), rn.uniform(0, 6.28))).to_matrix()
-        p = co + nn*(ext*s*(1-2*embed)); base = len(verts); mi = rn.randrange(len(mats))
-        for tvv in tv: verts.append(p + rot @ (V(tvv)*s))
-        for f in tf: faces.append(tuple(base+i for i in f)); fm.append(mi)
-    return new_obj(name or kind.capitalize()+'s', verts, faces, mats, fm, kind == 'pearl')
+    return _instances(cs, kind, n, mats, seed, size, embed, name)
 
 def ground_scatter(kind, n, mats, seed=0, rad=1.5, inner=0.0, center=(0, 0), z=0.0, **kw):
     rn = R(seed+101); cs = []
@@ -92,7 +80,7 @@ def _():
     sc, _i = tri2([U, U, U, U], seed=50, mode='marble', freq=1.6)
     scatter(sc, 'sprinkle', 40, ['s_white', 's_pink', 's_yellow'], seed=1)
     scatter(sc, 'pearl', 16, ['s_yellow', 's_blue', 's_purple', 's_white'], seed=2, nz_min=0.4)
-    waffle_cone((-1.75, -0.3, 0.44), 0.42, 1.4, 'waffle', rot=(0, PI/2, 0.5))
+    waffle_cone((-1.3, -0.75, 0.44), 0.42, 1.4, 'waffle', rot=(0, PI/2, 0.9))
 
 @model('cherry-cone-trio', 'Cherry Cone Trio', 'Chocolate, vanilla and strawberry swirl cones over a bed of scoops, cherries and strawberries.')
 def _():
@@ -110,8 +98,8 @@ def _():
 def _():
     b = bowl('glass_teal', 1.1, 0.6)
     sc = [scoop((-0.35, 0.05, 0.44), 0.58, 'vanilla', 80, skirt=0.4), scoop((0.4, -0.05, 0.5), 0.58, 'vanilla', 81, skirt=0.4)]
-    scatter(sc, 'speck', 120, 'coffee', seed=3, nz_min=-0.2)
-    scatter([b], 'cube', 22, 'strawberry_fruit', seed=4, size=1.7, nz_min=0.3, zmax=0.45, embed=0.1, name='StrawberryPieces')
+    scatter(sc, 'speck', 140, 'coffee', seed=3, nz_min=-0.2, size=0.45)
+    scatter(sc, 'chunk', 16, 'strawberry_fruit', seed=4, size=1.5, nz_min=0.1, nz_max=0.8, embed=0.25, name='StrawberryPieces')
 
 @model('purple-sprinkle-swirl', 'Purple Sprinkle Swirl', 'A tall ube soft-serve cone with sprinkles and sugar pearls.')
 def _():
@@ -142,7 +130,7 @@ def _():
     bowl('ceramic_speckle')
     sc, _i = tri2(['cookiecream']*3, seed=130)
     scatter(sc, 'chunk', 80, 'oreo', seed=1, size=0.8, embed=0.45, nz_min=-0.2)
-    scatter(sc, 'speck', 220, 'oreo', seed=2, nz_min=-0.3)
+    scatter(sc, 'crumb', 200, 'oreo', seed=2, nz_min=-0.3, size=0.6, embed=0.45)
     oreo((0.78, -0.58, 0.38), (1.1, 0.2, 0.6)); oreo((-0.85, 0.2, 0.42), (1.3, 0, 2.0)); oreo((0.1, 0.8, 0.5), (1.0, 0.4, 4.0))
 
 @model('mango-coconut-bowl', 'Mango Coconut Bowl', 'Mango scoops with fresh mango cubes and coconut flakes.')
@@ -169,8 +157,8 @@ def _():
 @model('lavender-honey-cup', 'Lavender Honey Cup', 'Lavender scoops piled in a paper cup.')
 def _():
     cup((0, 0, 0), 0.55, 0.75, 0.6, 'paper_white')
-    sc, _i = tri2(['lavender']*4, z=0.33, r=0.4, rad=0.33, seed=165, skirt=0.3)
-    scatter(sc, 'speck', 90, 'ube', seed=1, nz_min=-0.2)
+    sc, _i = tri2(['lavender']*4, z=0.36, r=0.38, rad=0.27, seed=165, skirt=0.3)
+    scatter(sc, 'speck', 90, 'ube', seed=1, nz_min=-0.2, size=0.45)
     sprig((0, 0, top_of(sc)-0.05), 1.2, 0.3)
 
 @model('drizzle-cone-lineup', 'Drizzle Cone Lineup', 'Five double-scoop waffle cones finished with chocolate drizzle.')
@@ -330,7 +318,7 @@ def _():
         elif k == 1: scatter([s], 'sprinkle', 60, RAIN, seed=k)
         elif k == 2:
             sa = sauce(p, 0.46, 'caramel_sauce', 410+k); scatter([sa], 'nut', 30, ['nut', 'almond'], seed=k)
-        elif k == 3: scatter([s], 'cube', 14, 'strawberry_fruit', seed=k, size=1.2, nz_min=0.5, name='StrawberryPieces')
+        elif k == 3: scatter([s], 'chunk', 14, 'strawberry_fruit', seed=k, size=1.2, nz_min=0.5, name='StrawberryPieces')
         elif k == 4: scatter([s], 'chip', 50, 'choc_chip', seed=k, size=0.7, embed=0.45)
         else:
             sa = sauce(p, 0.46, 'choc_sauce', 410+k); scatter([sa], 'flake', 30, 'coconut', seed=k, embed=0.0)
@@ -377,7 +365,7 @@ def _():
     for i, f in enumerate(['mint', 'strawberry', 'ube', 'coffee', 'berry']):
         x = -2.2+1.1*i
         cup((x, 0, 0), 0.3, 0.5, 0.45, 'steel', name='SteelCup'); scoop((x, 0, 0.58), 0.46, f, 520+i, skirt=0.8)
-        sprig((x, 0, 1.0), i*1.3, 0.24)
+        if i == 0: sprig((x, 0, 1.0), 0.6, 0.24)
 
 @model('ube-bowl', 'Ube Bowl', 'Three vivid purple yam scoops in a matching bowl.')
 def _():
@@ -488,19 +476,21 @@ def setup_scene():
     sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGBA'
     try: sc.view_settings.view_transform = 'Standard'
     except Exception: pass
-    try: sc.eevee.taa_render_samples = 32
+    try: sc.eevee.taa_render_samples = 48
+    except Exception: pass
+    try: sc.eevee.use_raytracing = True
     except Exception: pass
     w = bpy.data.worlds.new('Studio'); sc.world = w
     try: w.use_nodes = True
     except Exception: pass
     try:
         bg = [n for n in w.node_tree.nodes if n.type == 'BACKGROUND'][0]
-        bg.inputs[0].default_value = (1, 1, 1, 1); bg.inputs[1].default_value = 0.9
+        bg.inputs[0].default_value = (1, 1, 1, 1); bg.inputs[1].default_value = 0.42
     except Exception: pass
     stage = bpy.data.collections.new('Stage'); sc.collection.children.link(stage)
     cam = bpy.data.objects.new('ThumbCam', bpy.data.cameras.new('ThumbCam')); cam.data.type = 'ORTHO'; cam.data.clip_end = 500; cam.data.clip_start = 0.01
     stage.objects.link(cam); sc.camera = cam
-    for nm, rot, st in (('KeySun', (0.9, 0, 0.6), 3.0), ('FillSun', (1.1, 0, -1.2), 1.0)):
+    for nm, rot, st in (('KeySun', (0.9, 0, 0.6), 2.3), ('FillSun', (1.1, 0, -1.2), 0.45)):
         l = bpy.data.lights.new(nm, 'SUN'); l.energy = st; l.angle = 0.3
         o = bpy.data.objects.new(nm, l); o.rotation_euler = rot; stage.objects.link(o)
 

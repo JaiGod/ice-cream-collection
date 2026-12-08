@@ -4,11 +4,11 @@
   "title": "Sprinkle Swirl Quartet",
   "desc": "Four twin-flavour soft-serve cones under a shower of rainbow sprinkles.",
   "order": 0,
-  "tris": 95616,
+  "tris": 110688,
   "objects": 12,
   "size_cm": [
-   30.4,
-   7.9,
+   29.8,
+   7.3,
    20.6
   ]
  },
@@ -17,12 +17,12 @@
   "title": "Almond Milk Chocolate Bar",
   "desc": "Ice cream bar in a milk chocolate shell studded with almond pieces.",
   "order": 1,
-  "tris": 6128,
+  "tris": 7308,
   "objects": 4,
   "size_cm": [
-   8.5,
-   4.6,
-   17.0
+   8.0,
+   4.4,
+   16.9
   ]
  },
  "dark-almond-crunch-bar": {
@@ -30,12 +30,12 @@
   "title": "Dark Almond Crunch Bar",
   "desc": "Dark chocolate bar with crushed almonds across the top half.",
   "order": 2,
-  "tris": 5928,
+  "tris": 7208,
   "objects": 4,
   "size_cm": [
-   8.7,
+   8.1,
    4.2,
-   17.0
+   16.8
   ]
  },
  "cherry-wafer-sundaes": {
@@ -59,9 +59,9 @@
   "tris": 22336,
   "objects": 8,
   "size_cm": [
-   29.0,
-   16.1,
-   9.6
+   23.4,
+   21.1,
+   9.3
   ]
  },
  "cherry-cone-trio": {
@@ -69,11 +69,11 @@
   "title": "Cherry Cone Trio",
   "desc": "Chocolate, vanilla and strawberry swirl cones over a bed of scoops, cherries and strawberries.",
   "order": 5,
-  "tris": 75742,
+  "tris": 87046,
   "objects": 25,
   "size_cm": [
    24.5,
-   18.1,
+   17.7,
    21.9
   ]
  },
@@ -82,7 +82,7 @@
   "title": "Vanilla Strawberry Bowl",
   "desc": "Vanilla bean scoops with diced strawberries in a teal glass bowl.",
   "order": 6,
-  "tris": 8488,
+  "tris": 8784,
   "objects": 5,
   "size_cm": [
    15.4,
@@ -95,11 +95,11 @@
   "title": "Purple Sprinkle Swirl",
   "desc": "A tall ube soft-serve cone with sprinkles and sugar pearls.",
   "order": 7,
-  "tris": 25844,
+  "tris": 29612,
   "objects": 4,
   "size_cm": [
-   8.5,
-   8.2,
+   7.6,
+   7.3,
    22.7
   ]
  },
@@ -108,12 +108,12 @@
   "title": "Butterscotch Crunch Bowl",
   "desc": "Butterscotch scoops rippled with caramel and toffee pieces.",
   "order": 8,
-  "tris": 8604,
+  "tris": 8964,
   "objects": 5,
   "size_cm": [
    16.1,
    16.1,
-   6.6
+   6.4
   ]
  },
  "chocolate-peanut-butter-chip": {
@@ -121,12 +121,12 @@
   "title": "Chocolate Peanut Butter Chip",
   "desc": "Chocolate scoops with peanut butter ribbons and dark chips.",
   "order": 9,
-  "tris": 9824,
+  "tris": 11024,
   "objects": 6,
   "size_cm": [
    16.1,
    16.1,
-   9.5
+   9.6
   ]
  },
  "raspberry-ripple-bowl": {
@@ -147,12 +147,12 @@
   "title": "Cookies and Cream Bowl",
   "desc": "Cream scoops packed with cookie chunks and whole sandwich cookies.",
   "order": 11,
-  "tris": 12840,
+  "tris": 14840,
   "objects": 9,
   "size_cm": [
    16.1,
    16.1,
-   6.4
+   6.3
   ]
  },
  "mango-coconut-bowl": {
@@ -173,7 +173,7 @@
   "title": "Cookie Butter Bowl",
   "desc": "Caramel-swirled scoops with spiced cookie crumbs and whole biscuits.",
   "order": 13,
-  "tris": 11344,
+  "tris": 13384,
   "objects": 8,
   "size_cm": [
    16.1,
@@ -186,7 +186,7 @@
   "title": "Mint Chocolate Chip Bowl",
   "desc": "Mint scoops loaded with chocolate chips and a fresh mint sprig.",
   "order": 14,
-  "tris": 10768,
+  "tris": 13368,
   "objects": 9,
   "size_cm": [
    16.1,
@@ -204,7 +204,7 @@
   "size_cm": [
    10.5,
    10.5,
-   10.4
+   10.3
   ]
  },
  "drizzle-cone-lineup": {
@@ -264,11 +264,11 @@
   "title": "Rainbow Swirl Cone",
   "desc": "Six-colour rainbow soft serve twisted onto a waffle cone.",
   "order": 20,
-  "tris": 22224,
+  "tris": 25992,
   "objects": 2,
   "size_cm": [
-   7.7,
-   7.6,
+   7.0,
+   7.0,
    22.1
   ]
  },
@@ -308,7 +308,7 @@
   "size_cm": [
    46.2,
    10.5,
-   9.6
+   9.7
   ]
  },
  "tropical-fruit-cone": {
@@ -329,11 +329,11 @@
   "title": "Red Velvet Sprinkle Cones",
   "desc": "Two red waffle cones with pink soft serve buried in sprinkles.",
   "order": 25,
-  "tris": 51648,
+  "tris": 59184,
   "objects": 6,
   "size_cm": [
-   16.3,
-   8.0,
+   15.6,
+   7.4,
    19.9
   ]
  },
@@ -360,7 +360,7 @@
   "size_cm": [
    7.0,
    7.2,
-   20.0
+   19.9
   ]
  },
  "waffle-cup-fruit-medley": {
@@ -371,8 +371,8 @@
   "tris": 67972,
   "objects": 23,
   "size_cm": [
-   26.5,
-   27.3,
+   26.6,
+   27.4,
    9.3
   ]
  },
@@ -407,11 +407,11 @@
   "title": "Pastel Twist Cup",
   "desc": "Pastel rainbow soft serve in a striped paper cup.",
   "order": 31,
-  "tris": 12048,
+  "tris": 15816,
   "objects": 2,
   "size_cm": [
-   8.2,
-   8.0,
+   7.7,
+   7.8,
    13.2
   ]
  },
@@ -433,12 +433,12 @@
   "title": "Double Chocolate Cone",
   "desc": "Two chocolate scoops with chips on a waffle cone.",
   "order": 33,
-  "tris": 14672,
+  "tris": 15672,
   "objects": 4,
   "size_cm": [
    7.8,
-   7.5,
-   20.1
+   7.7,
+   20.0
   ]
  },
  "rainbow-scoop-mountain": {
@@ -459,7 +459,7 @@
   "title": "Fudge Brownie Bowl",
   "desc": "Chocolate fudge scoops with brownie chunks, sauce and a strawberry.",
   "order": 35,
-  "tris": 10605,
+  "tris": 10813,
   "objects": 9,
   "size_cm": [
    16.1,
@@ -472,7 +472,7 @@
   "title": "Chocolate Tub and Scooper",
   "desc": "A steel pan of old-fashioned chocolate ice cream with a scooper.",
   "order": 36,
-  "tris": 5000,
+  "tris": 5672,
   "objects": 5,
   "size_cm": [
    17.9,
@@ -501,9 +501,9 @@
   "tris": 3556,
   "objects": 4,
   "size_cm": [
+   7.2,
    7.3,
-   7.3,
-   15.7
+   16.1
   ]
  },
  "party-cup-six": {
@@ -511,12 +511,12 @@
   "title": "Party Cup Six",
   "desc": "Six paper cups, six toppings: cookies, sprinkles, caramel nut, strawberry, mint chip and coconut fudge.",
   "order": 39,
-  "tris": 20861,
+  "tris": 22653,
   "objects": 20,
   "size_cm": [
    28.1,
    17.5,
-   9.0
+   8.6
   ]
  },
  "dark-chocolate-scoop": {
@@ -524,12 +524,12 @@
   "title": "Dark Chocolate Scoop",
   "desc": "A single dark chocolate scoop on slate with cocoa crumbs and a scooper.",
   "order": 40,
-  "tris": 2504,
+  "tris": 3584,
   "objects": 5,
   "size_cm": [
    21.1,
-   13.9,
-   7.5
+   14.2,
+   7.4
   ]
  },
  "polka-party-cups": {
@@ -540,8 +540,8 @@
   "tris": 22704,
   "objects": 8,
   "size_cm": [
-   21.0,
-   21.1,
+   20.2,
+   19.5,
    13.5
   ]
  },
@@ -550,12 +550,12 @@
   "title": "Cookie Ice Cream Sandwiches",
   "desc": "A stack of chocolate chip cookie sandwiches, one rolled in sprinkles.",
   "order": 42,
-  "tris": 6192,
+  "tris": 7872,
   "objects": 16,
   "size_cm": [
    8.4,
-   7.7,
-   10.9
+   7.8,
+   11.0
   ]
  },
  "melting-strawberry-cone": {
@@ -589,8 +589,8 @@
   "title": "Steel Cup Row",
   "desc": "Five chilled steel cups: mint, strawberry, ube, coffee and berry.",
   "order": 45,
-  "tris": 16000,
-  "objects": 25,
+  "tris": 14464,
+  "objects": 13,
   "size_cm": [
    37.8,
    7.0,
@@ -607,7 +607,7 @@
   "size_cm": [
    16.1,
    16.1,
-   6.0
+   6.1
   ]
  },
  "cherry-marble-waffle-cone": {
@@ -618,8 +618,8 @@
   "tris": 14272,
   "objects": 3,
   "size_cm": [
-   9.7,
-   9.1,
+   9.8,
+   9.2,
    16.2
   ]
  },
@@ -628,11 +628,11 @@
   "title": "Ruffled Vanilla Cone",
   "desc": "Thick no-churn vanilla piled in soft ruffles.",
   "order": 48,
-  "tris": 22224,
+  "tris": 25992,
   "objects": 2,
   "size_cm": [
-   9.3,
-   9.6,
+   8.7,
+   8.7,
    16.9
   ]
  },
@@ -654,7 +654,7 @@
   "title": "Wafer Nut Vanilla Bowl",
   "desc": "Caramel-vanilla scoops with chopped nuts and rolled wafers.",
   "order": 50,
-  "tris": 11896,
+  "tris": 12556,
   "objects": 9,
   "size_cm": [
    17.5,
@@ -680,7 +680,7 @@
   "title": "Gelato Counter",
   "desc": "Four steel pans of gelato: watermelon, lemon cream, raspberry ripple and pistachio.",
   "order": 52,
-  "tris": 14624,
+  "tris": 18592,
   "objects": 14,
   "size_cm": [
    35.6,
@@ -706,7 +706,7 @@
   "title": "Chocolate Dipped Cones",
   "desc": "Three dipped-rim cones with chocolate caps, drizzle and pistachio crumbs.",
   "order": 54,
-  "tris": 47265,
+  "tris": 49785,
   "objects": 18,
   "size_cm": [
    22.7,
@@ -719,11 +719,11 @@
   "title": "Strawberry Swirl Cone",
   "desc": "Tall strawberry soft serve on a waffle cone.",
   "order": 55,
-  "tris": 22224,
+  "tris": 25992,
   "objects": 2,
   "size_cm": [
-   7.7,
-   7.7,
+   6.8,
+   7.0,
    20.7
   ]
  },
@@ -745,7 +745,7 @@
   "title": "Mini Swirl Cone Tray",
   "desc": "Seven mini soft-serve cones standing in a pink serving tray.",
   "order": 57,
-  "tris": 155592,
+  "tris": 181968,
   "objects": 15,
   "size_cm": [
    36.4,
