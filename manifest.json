@@ -1,0 +1,769 @@
+{
+ "sprinkle-swirl-quartet": {
+  "slug": "sprinkle-swirl-quartet",
+  "title": "Sprinkle Swirl Quartet",
+  "desc": "Four twin-flavour soft-serve cones under a shower of rainbow sprinkles.",
+  "order": 0,
+  "tris": 95616,
+  "objects": 12,
+  "size_cm": [
+   30.4,
+   7.9,
+   20.6
+  ]
+ },
+ "almond-milk-chocolate-bar": {
+  "slug": "almond-milk-chocolate-bar",
+  "title": "Almond Milk Chocolate Bar",
+  "desc": "Ice cream bar in a milk chocolate shell studded with almond pieces.",
+  "order": 1,
+  "tris": 6128,
+  "objects": 4,
+  "size_cm": [
+   8.5,
+   4.6,
+   17.0
+  ]
+ },
+ "dark-almond-crunch-bar": {
+  "slug": "dark-almond-crunch-bar",
+  "title": "Dark Almond Crunch Bar",
+  "desc": "Dark chocolate bar with crushed almonds across the top half.",
+  "order": 2,
+  "tris": 5928,
+  "objects": 4,
+  "size_cm": [
+   8.7,
+   4.2,
+   17.0
+  ]
+ },
+ "cherry-wafer-sundaes": {
+  "slug": "cherry-wafer-sundaes",
+  "title": "Cherry Wafer Sundaes",
+  "desc": "Three glass-cup sundaes with whipped cream, cherries, wafer fans and rolled wafers.",
+  "order": 3,
+  "tris": 43954,
+  "objects": 29,
+  "size_cm": [
+   28.0,
+   28.0,
+   10.1
+  ]
+ },
+ "unicorn-swirl-bowl": {
+  "slug": "unicorn-swirl-bowl",
+  "title": "Unicorn Swirl Bowl",
+  "desc": "Pink, purple, blue and orange marbled scoops with pearls and sprinkles.",
+  "order": 4,
+  "tris": 22336,
+  "objects": 8,
+  "size_cm": [
+   29.0,
+   16.1,
+   9.6
+  ]
+ },
+ "cherry-cone-trio": {
+  "slug": "cherry-cone-trio",
+  "title": "Cherry Cone Trio",
+  "desc": "Chocolate, vanilla and strawberry swirl cones over a bed of scoops, cherries and strawberries.",
+  "order": 5,
+  "tris": 75742,
+  "objects": 25,
+  "size_cm": [
+   24.5,
+   18.1,
+   21.9
+  ]
+ },
+ "vanilla-strawberry-bowl": {
+  "slug": "vanilla-strawberry-bowl",
+  "title": "Vanilla Strawberry Bowl",
+  "desc": "Vanilla bean scoops with diced strawberries in a teal glass bowl.",
+  "order": 6,
+  "tris": 8488,
+  "objects": 5,
+  "size_cm": [
+   15.4,
+   15.4,
+   7.6
+  ]
+ },
+ "purple-sprinkle-swirl": {
+  "slug": "purple-sprinkle-swirl",
+  "title": "Purple Sprinkle Swirl",
+  "desc": "A tall ube soft-serve cone with sprinkles and sugar pearls.",
+  "order": 7,
+  "tris": 25844,
+  "objects": 4,
+  "size_cm": [
+   8.5,
+   8.2,
+   22.7
+  ]
+ },
+ "butterscotch-crunch-bowl": {
+  "slug": "butterscotch-crunch-bowl",
+  "title": "Butterscotch Crunch Bowl",
+  "desc": "Butterscotch scoops rippled with caramel and toffee pieces.",
+  "order": 8,
+  "tris": 8604,
+  "objects": 5,
+  "size_cm": [
+   16.1,
+   16.1,
+   6.6
+  ]
+ },
+ "chocolate-peanut-butter-chip": {
+  "slug": "chocolate-peanut-butter-chip",
+  "title": "Chocolate Peanut Butter Chip",
+  "desc": "Chocolate scoops with peanut butter ribbons and dark chips.",
+  "order": 9,
+  "tris": 9824,
+  "objects": 6,
+  "size_cm": [
+   16.1,
+   16.1,
+   9.5
+  ]
+ },
+ "raspberry-ripple-bowl": {
+  "slug": "raspberry-ripple-bowl",
+  "title": "Raspberry Ripple Bowl",
+  "desc": "Sweet cream scoops streaked with raspberry sauce.",
+  "order": 10,
+  "tris": 9484,
+  "objects": 6,
+  "size_cm": [
+   16.1,
+   16.1,
+   9.3
+  ]
+ },
+ "cookies-and-cream-bowl": {
+  "slug": "cookies-and-cream-bowl",
+  "title": "Cookies and Cream Bowl",
+  "desc": "Cream scoops packed with cookie chunks and whole sandwich cookies.",
+  "order": 11,
+  "tris": 12840,
+  "objects": 9,
+  "size_cm": [
+   16.1,
+   16.1,
+   6.4
+  ]
+ },
+ "mango-coconut-bowl": {
+  "slug": "mango-coconut-bowl",
+  "title": "Mango Coconut Bowl",
+  "desc": "Mango scoops with fresh mango cubes and coconut flakes.",
+  "order": 12,
+  "tris": 8664,
+  "objects": 6,
+  "size_cm": [
+   16.1,
+   16.1,
+   6.9
+  ]
+ },
+ "biscoff-cookie-butter-bowl": {
+  "slug": "biscoff-cookie-butter-bowl",
+  "title": "Cookie Butter Bowl",
+  "desc": "Caramel-swirled scoops with spiced cookie crumbs and whole biscuits.",
+  "order": 13,
+  "tris": 11344,
+  "objects": 8,
+  "size_cm": [
+   16.1,
+   16.1,
+   6.6
+  ]
+ },
+ "mint-chocolate-chip-bowl": {
+  "slug": "mint-chocolate-chip-bowl",
+  "title": "Mint Chocolate Chip Bowl",
+  "desc": "Mint scoops loaded with chocolate chips and a fresh mint sprig.",
+  "order": 14,
+  "tris": 10768,
+  "objects": 9,
+  "size_cm": [
+   16.1,
+   16.1,
+   10.4
+  ]
+ },
+ "lavender-honey-cup": {
+  "slug": "lavender-honey-cup",
+  "title": "Lavender Honey Cup",
+  "desc": "Lavender scoops piled in a paper cup.",
+  "order": 15,
+  "tris": 8120,
+  "objects": 9,
+  "size_cm": [
+   10.5,
+   10.5,
+   10.4
+  ]
+ },
+ "drizzle-cone-lineup": {
+  "slug": "drizzle-cone-lineup",
+  "title": "Drizzle Cone Lineup",
+  "desc": "Five double-scoop waffle cones finished with chocolate drizzle.",
+  "order": 16,
+  "tris": 76740,
+  "objects": 20,
+  "size_cm": [
+   38.1,
+   7.3,
+   20.2
+  ]
+ },
+ "gelato-tub-set": {
+  "slug": "gelato-tub-set",
+  "title": "Gelato Tub Set",
+  "desc": "Six tubs of hand-swirled gelato in pastel flavours.",
+  "order": 17,
+  "tris": 31248,
+  "objects": 12,
+  "size_cm": [
+   37.8,
+   24.5,
+   3.6
+  ]
+ },
+ "caramel-ripple-bowl": {
+  "slug": "caramel-ripple-bowl",
+  "title": "Caramel Ripple Bowl",
+  "desc": "Vanilla scoops with caramel ripple and a caramel pour.",
+  "order": 18,
+  "tris": 9863,
+  "objects": 6,
+  "size_cm": [
+   16.1,
+   16.1,
+   9.3
+  ]
+ },
+ "chocolate-coupe": {
+  "slug": "chocolate-coupe",
+  "title": "Chocolate Coupe",
+  "desc": "Chocolate scoops in a footed purple glass.",
+  "order": 19,
+  "tris": 9088,
+  "objects": 5,
+  "size_cm": [
+   11.9,
+   11.9,
+   11.0
+  ]
+ },
+ "rainbow-swirl-cone": {
+  "slug": "rainbow-swirl-cone",
+  "title": "Rainbow Swirl Cone",
+  "desc": "Six-colour rainbow soft serve twisted onto a waffle cone.",
+  "order": 20,
+  "tris": 22224,
+  "objects": 2,
+  "size_cm": [
+   7.7,
+   7.6,
+   22.1
+  ]
+ },
+ "berry-vanilla-bowl": {
+  "slug": "berry-vanilla-bowl",
+  "title": "Berry Vanilla Bowl",
+  "desc": "Vanilla and strawberry scoops with blueberries and a whole strawberry.",
+  "order": 21,
+  "tris": 8900,
+  "objects": 7,
+  "size_cm": [
+   16.1,
+   16.1,
+   6.7
+  ]
+ },
+ "strawberry-mint-scoop": {
+  "slug": "strawberry-mint-scoop",
+  "title": "Strawberry Mint Scoop",
+  "desc": "One generous strawberry scoop topped with mint.",
+  "order": 22,
+  "tris": 3072,
+  "objects": 5,
+  "size_cm": [
+   15.4,
+   15.4,
+   8.3
+  ]
+ },
+ "sorbet-coupe-row": {
+  "slug": "sorbet-coupe-row",
+  "title": "Sorbet Coupe Row",
+  "desc": "Raspberry, strawberry, mango and lemon sorbets in glass coupes.",
+  "order": 23,
+  "tris": 26512,
+  "objects": 16,
+  "size_cm": [
+   46.2,
+   10.5,
+   9.6
+  ]
+ },
+ "tropical-fruit-cone": {
+  "slug": "tropical-fruit-cone",
+  "title": "Tropical Fruit Cone",
+  "desc": "Triple-scoop cone with mango, strawberry and berry plus citrus slices.",
+  "order": 24,
+  "tris": 16576,
+  "objects": 9,
+  "size_cm": [
+   9.4,
+   7.2,
+   24.3
+  ]
+ },
+ "red-velvet-sprinkle-cones": {
+  "slug": "red-velvet-sprinkle-cones",
+  "title": "Red Velvet Sprinkle Cones",
+  "desc": "Two red waffle cones with pink soft serve buried in sprinkles.",
+  "order": 25,
+  "tris": 51648,
+  "objects": 6,
+  "size_cm": [
+   16.3,
+   8.0,
+   19.9
+  ]
+ },
+ "amaretto-caramel-sundae": {
+  "slug": "amaretto-caramel-sundae",
+  "title": "Caramel Sundae Glass",
+  "desc": "Tall glass sundae with caramel sauce, whipped cream, sprinkles and a cherry.",
+  "order": 26,
+  "tris": 10910,
+  "objects": 9,
+  "size_cm": [
+   7.3,
+   7.3,
+   18.7
+  ]
+ },
+ "strawberry-vanilla-cone": {
+  "slug": "strawberry-vanilla-cone",
+  "title": "Strawberry Vanilla Cone",
+  "desc": "Classic double scoop: vanilla below, strawberry on top.",
+  "order": 27,
+  "tris": 14272,
+  "objects": 3,
+  "size_cm": [
+   7.0,
+   7.2,
+   20.0
+  ]
+ },
+ "waffle-cup-fruit-medley": {
+  "slug": "waffle-cup-fruit-medley",
+  "title": "Waffle Cup Fruit Medley",
+  "desc": "Five waffle cups of fruit flavours with citrus, berries and mint.",
+  "order": 28,
+  "tris": 67972,
+  "objects": 23,
+  "size_cm": [
+   26.5,
+   27.3,
+   9.3
+  ]
+ },
+ "neapolitan-parfait": {
+  "slug": "neapolitan-parfait",
+  "title": "Neapolitan Parfait",
+  "desc": "Strawberry, chocolate and vanilla stacked in a tall glass with a wafer roll.",
+  "order": 29,
+  "tris": 6772,
+  "objects": 6,
+  "size_cm": [
+   8.4,
+   8.4,
+   17.2
+  ]
+ },
+ "chocolate-vanilla-duo": {
+  "slug": "chocolate-vanilla-duo",
+  "title": "Chocolate and Vanilla Duo",
+  "desc": "Two dark bowls: one chocolate, one vanilla, with chocolate squares.",
+  "order": 30,
+  "tris": 19456,
+  "objects": 12,
+  "size_cm": [
+   33.6,
+   18.4,
+   9.3
+  ]
+ },
+ "pastel-twist-cup": {
+  "slug": "pastel-twist-cup",
+  "title": "Pastel Twist Cup",
+  "desc": "Pastel rainbow soft serve in a striped paper cup.",
+  "order": 31,
+  "tris": 12048,
+  "objects": 2,
+  "size_cm": [
+   8.2,
+   8.0,
+   13.2
+  ]
+ },
+ "strawberry-glass-dish": {
+  "slug": "strawberry-glass-dish",
+  "title": "Strawberry Glass Dish",
+  "desc": "Strawberry scoops in a clear dish with whole strawberries.",
+  "order": 32,
+  "tris": 10892,
+  "objects": 11,
+  "size_cm": [
+   20.8,
+   15.4,
+   9.2
+  ]
+ },
+ "double-chocolate-cone": {
+  "slug": "double-chocolate-cone",
+  "title": "Double Chocolate Cone",
+  "desc": "Two chocolate scoops with chips on a waffle cone.",
+  "order": 33,
+  "tris": 14672,
+  "objects": 4,
+  "size_cm": [
+   7.8,
+   7.5,
+   20.1
+  ]
+ },
+ "rainbow-scoop-mountain": {
+  "slug": "rainbow-scoop-mountain",
+  "title": "Rainbow Scoop Mountain",
+  "desc": "Fourteen scoops stacked in a pyramid of flavours.",
+  "order": 34,
+  "tris": 18304,
+  "objects": 17,
+  "size_cm": [
+   18.9,
+   18.7,
+   15.4
+  ]
+ },
+ "fudge-brownie-bowl": {
+  "slug": "fudge-brownie-bowl",
+  "title": "Fudge Brownie Bowl",
+  "desc": "Chocolate fudge scoops with brownie chunks, sauce and a strawberry.",
+  "order": 35,
+  "tris": 10605,
+  "objects": 9,
+  "size_cm": [
+   16.1,
+   16.1,
+   11.2
+  ]
+ },
+ "chocolate-tub-and-scooper": {
+  "slug": "chocolate-tub-and-scooper",
+  "title": "Chocolate Tub and Scooper",
+  "desc": "A steel pan of old-fashioned chocolate ice cream with a scooper.",
+  "order": 36,
+  "tris": 5000,
+  "objects": 5,
+  "size_cm": [
+   17.9,
+   10.8,
+   8.8
+  ]
+ },
+ "vanilla-drizzle-bowl": {
+  "slug": "vanilla-drizzle-bowl",
+  "title": "Vanilla Drizzle Bowl",
+  "desc": "Vanilla scoops laced with dark chocolate drizzle.",
+  "order": 37,
+  "tris": 13648,
+  "objects": 9,
+  "size_cm": [
+   16.1,
+   16.1,
+   9.5
+  ]
+ },
+ "raspberry-sorbet-cake-cone": {
+  "slug": "raspberry-sorbet-cake-cone",
+  "title": "Raspberry Sorbet Cake Cone",
+  "desc": "Deep red raspberry sorbet on a flat-bottom cake cone.",
+  "order": 38,
+  "tris": 3556,
+  "objects": 4,
+  "size_cm": [
+   7.3,
+   7.3,
+   15.7
+  ]
+ },
+ "party-cup-six": {
+  "slug": "party-cup-six",
+  "title": "Party Cup Six",
+  "desc": "Six paper cups, six toppings: cookies, sprinkles, caramel nut, strawberry, mint chip and coconut fudge.",
+  "order": 39,
+  "tris": 20861,
+  "objects": 20,
+  "size_cm": [
+   28.1,
+   17.5,
+   9.0
+  ]
+ },
+ "dark-chocolate-scoop": {
+  "slug": "dark-chocolate-scoop",
+  "title": "Dark Chocolate Scoop",
+  "desc": "A single dark chocolate scoop on slate with cocoa crumbs and a scooper.",
+  "order": 40,
+  "tris": 2504,
+  "objects": 5,
+  "size_cm": [
+   21.1,
+   13.9,
+   7.5
+  ]
+ },
+ "polka-party-cups": {
+  "slug": "polka-party-cups",
+  "title": "Party Sprinkle Cups",
+  "desc": "Pink and green striped cups with sprinkled scoops and a cone hat.",
+  "order": 41,
+  "tris": 22704,
+  "objects": 8,
+  "size_cm": [
+   21.0,
+   21.1,
+   13.5
+  ]
+ },
+ "cookie-ice-cream-sandwiches": {
+  "slug": "cookie-ice-cream-sandwiches",
+  "title": "Cookie Ice Cream Sandwiches",
+  "desc": "A stack of chocolate chip cookie sandwiches, one rolled in sprinkles.",
+  "order": 42,
+  "tris": 6192,
+  "objects": 16,
+  "size_cm": [
+   8.4,
+   7.7,
+   10.9
+  ]
+ },
+ "melting-strawberry-cone": {
+  "slug": "melting-strawberry-cone",
+  "title": "Melting Strawberry Cone",
+  "desc": "A strawberry scoop melting down the side of its cone.",
+  "order": 43,
+  "tris": 14123,
+  "objects": 6,
+  "size_cm": [
+   7.3,
+   7.5,
+   16.2
+  ]
+ },
+ "flavor-sampler-board": {
+  "slug": "flavor-sampler-board",
+  "title": "Flavor Sampler Board",
+  "desc": "Twelve flavours lined up on a wooden tasting board.",
+  "order": 44,
+  "tris": 15384,
+  "objects": 13,
+  "size_cm": [
+   25.9,
+   20.3,
+   4.5
+  ]
+ },
+ "steel-cup-row": {
+  "slug": "steel-cup-row",
+  "title": "Steel Cup Row",
+  "desc": "Five chilled steel cups: mint, strawberry, ube, coffee and berry.",
+  "order": 45,
+  "tris": 16000,
+  "objects": 25,
+  "size_cm": [
+   37.8,
+   7.0,
+   7.9
+  ]
+ },
+ "ube-bowl": {
+  "slug": "ube-bowl",
+  "title": "Ube Bowl",
+  "desc": "Three vivid purple yam scoops in a matching bowl.",
+  "order": 46,
+  "tris": 8064,
+  "objects": 4,
+  "size_cm": [
+   16.1,
+   16.1,
+   6.0
+  ]
+ },
+ "cherry-marble-waffle-cone": {
+  "slug": "cherry-marble-waffle-cone",
+  "title": "Cherry Marble Waffle Cone",
+  "desc": "Black cherry marble and sweet cream in an oversized waffle cone.",
+  "order": 47,
+  "tris": 14272,
+  "objects": 3,
+  "size_cm": [
+   9.7,
+   9.1,
+   16.2
+  ]
+ },
+ "ruffled-vanilla-cone": {
+  "slug": "ruffled-vanilla-cone",
+  "title": "Ruffled Vanilla Cone",
+  "desc": "Thick no-churn vanilla piled in soft ruffles.",
+  "order": 48,
+  "tris": 22224,
+  "objects": 2,
+  "size_cm": [
+   9.3,
+   9.6,
+   16.9
+  ]
+ },
+ "blue-bowl-chocolate": {
+  "slug": "blue-bowl-chocolate",
+  "title": "Blue Bowl Chocolate",
+  "desc": "One big chocolate scoop in a blue bowl with a side of sprinkles.",
+  "order": 49,
+  "tris": 11888,
+  "objects": 4,
+  "size_cm": [
+   21.0,
+   14.0,
+   8.8
+  ]
+ },
+ "wafer-nut-vanilla-bowl": {
+  "slug": "wafer-nut-vanilla-bowl",
+  "title": "Wafer Nut Vanilla Bowl",
+  "desc": "Caramel-vanilla scoops with chopped nuts and rolled wafers.",
+  "order": 50,
+  "tris": 11896,
+  "objects": 9,
+  "size_cm": [
+   17.5,
+   16.1,
+   9.9
+  ]
+ },
+ "chocolate-orange-medley": {
+  "slug": "chocolate-orange-medley",
+  "title": "Chocolate Orange Medley",
+  "desc": "Chocolate with orange zest, vanilla and strawberry under chocolate sauce.",
+  "order": 51,
+  "tris": 10116,
+  "objects": 7,
+  "size_cm": [
+   16.1,
+   16.1,
+   9.3
+  ]
+ },
+ "gelato-counter": {
+  "slug": "gelato-counter",
+  "title": "Gelato Counter",
+  "desc": "Four steel pans of gelato: watermelon, lemon cream, raspberry ripple and pistachio.",
+  "order": 52,
+  "tris": 14624,
+  "objects": 14,
+  "size_cm": [
+   35.6,
+   13.7,
+   8.7
+  ]
+ },
+ "caramel-coupe-with-cone-hat": {
+  "slug": "caramel-coupe-with-cone-hat",
+  "title": "Caramel Coupe with Cone Hat",
+  "desc": "Plated vanilla coupe with caramel and an upturned cone.",
+  "order": 53,
+  "tris": 20609,
+  "objects": 9,
+  "size_cm": [
+   19.6,
+   19.6,
+   14.3
+  ]
+ },
+ "chocolate-dipped-cones": {
+  "slug": "chocolate-dipped-cones",
+  "title": "Chocolate Dipped Cones",
+  "desc": "Three dipped-rim cones with chocolate caps, drizzle and pistachio crumbs.",
+  "order": 54,
+  "tris": 47265,
+  "objects": 18,
+  "size_cm": [
+   22.7,
+   7.5,
+   16.4
+  ]
+ },
+ "strawberry-swirl-cone": {
+  "slug": "strawberry-swirl-cone",
+  "title": "Strawberry Swirl Cone",
+  "desc": "Tall strawberry soft serve on a waffle cone.",
+  "order": 55,
+  "tris": 22224,
+  "objects": 2,
+  "size_cm": [
+   7.7,
+   7.7,
+   20.7
+  ]
+ },
+ "banana-split": {
+  "slug": "banana-split",
+  "title": "Banana Split",
+  "desc": "Banana halves, three scoops, whipped cream, cherries, fudge and sprinkles.",
+  "order": 56,
+  "tris": 21722,
+  "objects": 17,
+  "size_cm": [
+   21.6,
+   8.7,
+   9.9
+  ]
+ },
+ "mini-swirl-cone-tray": {
+  "slug": "mini-swirl-cone-tray",
+  "title": "Mini Swirl Cone Tray",
+  "desc": "Seven mini soft-serve cones standing in a pink serving tray.",
+  "order": 57,
+  "tris": 155592,
+  "objects": 15,
+  "size_cm": [
+   36.4,
+   6.3,
+   11.6
+  ]
+ },
+ "coconut-shell-mango": {
+  "slug": "coconut-shell-mango",
+  "title": "Coconut Shell Mango",
+  "desc": "Mango scoops served in a coconut half with mango cubes and mint.",
+  "order": 58,
+  "tris": 8576,
+  "objects": 10,
+  "size_cm": [
+   12.6,
+   12.6,
+   10.7
+  ]
+ }
+}

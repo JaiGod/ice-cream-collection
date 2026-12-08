@@ -1,0 +1,5 @@
+*.blend1
+build_stdout.log
+build_log.json
+IceCreamCollection.blend
+__pycache__/
