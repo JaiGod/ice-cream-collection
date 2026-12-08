@@ -24,8 +24,8 @@ try:
     b.inputs["Base Color"].default_value = (0.82, 0.76, 0.69, 1); b.inputs["Roughness"].default_value = 0.85
     me.materials.append(m); ob = bpy.data.objects.new("Counter", me); stage.objects.link(ob)
     hc = bpy.data.objects.new("HeroCam", bpy.data.cameras.new("HeroCam")); stage.objects.link(hc)
-    hc.data.lens = 50; hc.data.clip_start = 0.05; hc.data.clip_end = 200
-    target = Vector((2.25, -1.3, 0.05)); hc.location = Vector((2.25, -6.6, 3.9))
+    hc.data.lens = 36; hc.data.clip_start = 0.05; hc.data.clip_end = 200
+    target = Vector((1.89, -1.0, 0.02)); hc.location = Vector((1.89, -4.7, 2.75))
     hc.rotation_euler = (target - hc.location).to_track_quat("-Z", "Y").to_euler()
     sc.camera = hc; sc.render.film_transparent = False
     sc.render.resolution_x = 1920; sc.render.resolution_y = 1080

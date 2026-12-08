@@ -184,17 +184,61 @@ def flav_col(fl, c, off, mode='vein', freq=2.2, vein=0.1):
     k = len(cs); x = ((v*0.5+0.5)*k*2.0) % k; i = int(x) % k
     return _mix(cs[i], cs[(i+1) % k], _ss(0.72, 1.0, x-int(x)))
 
+_TEX = {}
+def _enc(x):
+    x = min(1.0, max(0.0, x)); return 12.92*x if x <= 0.0031308 else 1.055*x**(1/2.4)-0.055
+
+def flavor_tex(fl, mode, freq, vein, W=384, H=192):
+    # ripple / marble flavours are baked from 3D noise into an equirect map, so the pattern wraps the scoop with no seam
+    key = '_'.join(fl) + ('_m' if mode != 'vein' else '_v') + '_%d_%d' % (int(freq*10), int(vein*100))
+    if key in _TEX: return _TEX[key]
+    off = seed_off(sum(ord(c) for c in key)); px = []
+    for y in range(H):
+        ph = (y+0.5)/H*PI - PI/2; cp = math.cos(ph); sp = math.sin(ph)
+        for x in range(W):
+            th = (x+0.5)/W*2*PI - PI
+            d = V((cp*math.cos(th), cp*math.sin(th), sp))
+            c = flav_col(fl, d, off, mode, freq, vein)
+            sh = 1 + 0.05*noise.noise(d*8+off) + 0.03*noise.noise(d*30+off)
+            px.extend((_enc(c[0]*sh), _enc(c[1]*sh), _enc(c[2]*sh), 1.0))
+    img = bpy.data.images.new('Flavor_'+key, W, H); img.pixels.foreach_set(px)
+    tdir = os.path.join(PROJ, 'textures'); os.makedirs(tdir, exist_ok=True)
+    img.filepath_raw = os.path.join(tdir, key+'.png'); img.file_format = 'PNG'; img.save(); img.pack()
+    m = bpy.data.materials.new('Flavor_'+key)
+    try: m.use_nodes = True
+    except Exception: pass
+    nt = m.node_tree; bs = [n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'][0]
+    tx = nt.nodes.new('ShaderNodeTexImage'); tx.image = img; tx.location = (-320, 200)
+    nt.links.new(tx.outputs['Color'], bs.inputs['Base Color']); bs.inputs['Roughness'].default_value = 0.72
+    _TEX[key] = m
+    return m
+
 def scoop(pos, r=0.5, fl='vanilla', seed=0, mode='vein', freq=2.2, vein=0.1, skirt=1.0, name='Scoop'):
     fl = [fl] if isinstance(fl, str) else fl
-    off = seed_off(seed); vs, fs = ico(4); P = V(pos); verts = []; cols = []
+    off = seed_off(seed); vs, fs = ico(4); P = V(pos); verts = []; cols = []; rads = []
     for n in vs:
         rr = scoop_rad(n, off, skirt); p = n*rr
         if p.z < -0.62: p.z = -0.62
-        verts.append(P + p*r)
-        sh = 1 + 0.05*noise.noise(n*8+off) + 0.45*min(0.1, max(-0.1, rr-1))
-        c = flav_col(fl, n, off, mode, freq, vein)
-        cols.append((c[0]*sh, c[1]*sh, c[2]*sh))
-    return new_obj(name, verts, fs, fl, cols=cols)
+        verts.append(P + p*r); rads.append(rr)
+    if len(fl) == 1:
+        c = lin(fl[0])
+        for n, rr in zip(vs, rads):
+            sh = 1 + 0.05*noise.noise(n*8+off) + 0.45*min(0.1, max(-0.1, rr-1))
+            cols.append((c[0]*sh, c[1]*sh, c[2]*sh))
+        return new_obj(name, verts, fs, fl, cols=cols)
+    ob = new_obj(name, verts, fs, fl[0]); me = ob.data
+    me.materials.clear(); me.materials.append(flavor_tex(fl, mode, freq, vein))
+    rn = R(seed+11); rot = Euler((rn.uniform(0, 6.28), rn.uniform(0, 6.28), rn.uniform(0, 6.28))).to_matrix()
+    uv = []
+    for n in vs:
+        d = rot @ n; uv.append((math.atan2(d.y, d.x)/(2*PI)+0.5, math.asin(max(-1, min(1, d.z)))/PI+0.5))
+    flat = []
+    for f in fs:
+        us = [uv[i][0] for i in f]
+        if max(us)-min(us) > 0.5: us = [u+1 if u < 0.5 else u for u in us]
+        for k, i in enumerate(f): flat.extend((us[k], uv[i][1]))
+    me.uv_layers.new(name='UVMap').data.foreach_set('uv', flat)
+    return ob
 
 def sauce(pos, r, mat, seed, cut=0.3, drips=5, deep=0.45, lift=0.035, name='Sauce'):
     off = seed_off(seed); vs, fs = ico(4); P = V(pos); ph = R(seed+5).uniform(0, 6.28)

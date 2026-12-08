@@ -461,7 +461,7 @@ def _():
     sprig((0, 0, top_of(sc)-0.05), 0.8, 0.3)
 
 # ---------------- pipeline ----------------
-GRID = 0.5; COLS = 10
+GRID = 0.42; COLS = 10
 SCALE = 0.07  # model units -> metres (a scoop is about 7 cm across)
 CAMDIR = V((0.55, -1.0, 0.5)).normalized()
 
@@ -525,7 +525,9 @@ def build(slugs=None, limit=None, render=True, export=True):
             for o in bpy.context.view_layer.objects: o.select_set(False)
             for o in objs: o.select_set(True)
             bpy.context.view_layer.objects.active = objs[0]
-            bpy.ops.export_scene.gltf(filepath=os.path.join(PROJ, 'models', slug+'.glb'), export_format='GLB', use_selection=True, export_yup=True)
+            gp = os.path.join(PROJ, 'models', slug+'.glb')
+            try: bpy.ops.export_scene.gltf(filepath=gp, export_format='GLB', use_selection=True, export_yup=True, export_image_format='JPEG', export_jpeg_quality=88)
+            except TypeError: bpy.ops.export_scene.gltf(filepath=gp, export_format='GLB', use_selection=True, export_yup=True)
             for o in objs: o.select_set(False)
         if render:
             c = V((0, 0, size.z/2)); rad = size.length/2
